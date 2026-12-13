@@ -28,7 +28,7 @@ Hosting: Cloudflare Pages, project `printscanresi`. Folder yang dipublikasikan: 
 
 - Komputer **Windows 10/11 64-bit** untuk mencetak, **1 komputer pencetak per toko**. HP **Android 8+** untuk scan, boleh banyak.
 - Marketplace: **Shopee, TikTok Shop, dan Tokopedia**. Tokopedia dinyatakan didukung oleh pemilik (14 Des 2026) karena resinya diunduh dari Seller Center TikTok Shop dengan format yang sama.
-  Catatan sesi aplikasi: belum ada resi Tokopedia asli yang diuji. Bila formatnya persis TikTok, resi terbaca tetapi tercatat sebagai platform "TikTok" (rekap/Sheet); bila sedikit beda, file ditahan sebagai "format tidak dikenal".
+  Sudah diuji sesi aplikasi: 10 resi Tokopedia asli (J&T format TikTok, 4 file, 9-11 Des 2026) terbaca benar. Di rekap/Sheet tercatat sebagai platform "TikTok" karena resinya tidak menyebut Tokopedia.
 - Cetak otomatis dari folder unduhan (tanpa buka PDF manual), tahan resi yang sudah pernah dicetak, semua cetakan tercatat.
 - Resi dicetak ulang dengan info diperbesar: nama produk, SKU, variasi, jumlah, catatan pembeli.
 - Picklist, padanan SKU gudang, bundling.
