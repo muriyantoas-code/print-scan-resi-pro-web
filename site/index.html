@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print &amp; Scan Resi Pro — Jangan sampai barang terkirim dua kali</title>
+<meta name="description" content="Aplikasi Windows + Android untuk seller Shopee dan TikTok Shop: cegah cetak resi dobel, resi lebih mudah dibaca, picklist, scan paket dengan HP, cocokkan cetak vs scan, catat retur. Rp149.000 sekali bayar, tanpa API marketplace.">
+<style>
+  :root{
+    --ink:#0f1b2d; --ink2:#3b4a60; --muted:#6b7a90; --line:#e3e8ef;
+    --bg:#f6f8fb; --card:#fff; --brand:#0b5fff; --accent:#ff7a1a; --ok:#14a36b; --bad:#e5484d; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .narrow{max-width:760px;margin:0 auto}
+  header.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:800;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:8px}
+  .logo .mark{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;color:#fff;font-size:13px}
+  .nav-links{display:flex;gap:22px;align-items:center;font-size:15px}
+  .nav-links a{text-decoration:none;color:var(--ink2)}
+  @media(max-width:760px){.nav-links a:not(.btn){display:none}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid transparent;transition:.15s;font-size:16px}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{filter:brightness(.95);transform:translateY(-1px)}
+  .btn-ghost{border-color:var(--line);background:#fff;color:var(--ink)}
+  .btn-sm{padding:8px 16px;font-size:14px}
+  section{padding:72px 0}
+  .white{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .dark{background:var(--ink);color:#fff}
+  h1{font-size:clamp(32px,5.2vw,54px);line-height:1.08;letter-spacing:-.03em;margin:0 0 18px}
+  h1 em,h2 em{font-style:normal;color:var(--accent)}
+  h2{font-size:clamp(26px,3.8vw,38px);letter-spacing:-.02em;line-height:1.15;margin:0 0 14px}
+  h3{margin:0 0 6px;font-size:18px}
+  .sec-head{text-align:center;max-width:700px;margin:0 auto 40px}
+  .sec-head p{color:var(--ink2);margin:0;font-size:17px}
+  .dark .sec-head p,.dark p{color:#c3cddc}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--brand);background:#e8f0ff;padding:4px 12px;border-radius:999px;margin-bottom:16px}
+  .small-note{font-size:13px;color:var(--muted);font-style:italic}
+  /* hero */
+  .hero{background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);padding:60px 0 56px}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  @media(max-width:880px){.hero .wrap{grid-template-columns:1fr}}
+  .lead{font-size:18px;color:var(--ink2);margin:0 0 22px;max-width:560px}
+  .ticks{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;max-width:520px}
+  @media(max-width:520px){.ticks{grid-template-columns:1fr}}
+  .ticks li{padding-left:26px;position:relative;font-weight:600;font-size:15px}
+  .ticks li::before,.checklist li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3E%3Cpath d='M8 13.2 4.8 10l-1.1 1.1L8 15.4l8.3-8.3-1.1-1.1z'/%3E%3C/svg%3E") center/14px no-repeat}
+  .price-inline{display:flex;align-items:baseline;gap:12px;margin-bottom:20px}
+  .price-inline b{font-size:34px;letter-spacing:-.02em}
+  .price-inline span{color:var(--muted);font-weight:600}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 50px -24px rgba(15,27,45,.25)}
+  .hero-card .shot{aspect-ratio:4/3}
+  /* lists */
+  .pain-list{list-style:none;padding:0;margin:0 auto 26px;max-width:620px}
+  .pain-list li{background:#fff7f2;border:1px solid #ffe2cf;border-radius:12px;padding:14px 16px 14px 48px;margin-bottom:10px;position:relative;font-weight:600}
+  .pain-list li::before{content:"!";position:absolute;left:16px;top:13px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px}
+  .punch{font-size:20px;font-weight:800;text-align:center;max-width:640px;margin:0 auto}
+  /* tables */
+  table.sim{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);font-size:16px}
+  table.sim td{padding:14px 18px;border-bottom:1px solid var(--line)}
+  table.sim td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+  table.sim tr:last-child td{border-bottom:0;background:#f0f5ff;font-size:18px}
+  .minus{color:var(--bad)} .plus{color:var(--accent)}
+  .verdict{background:#fff;border-left:4px solid var(--accent);padding:16px 20px;border-radius:8px;margin-top:20px}
+  /* emotional */
+  .stack p{font-size:19px;margin:0 0 6px}
+  .stack .q{font-size:24px;font-weight:800;color:#fff;margin-top:22px}
+  /* features */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:880px){.grid3{grid-template-columns:1fr}}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative}
+  .feat .n{font-size:13px;font-weight:800;color:var(--brand);letter-spacing:.06em}
+  .feat p{margin:0;color:var(--ink2);font-size:15px}
+  .feat ul{margin:8px 0 0;padding-left:20px;color:var(--ink2);font-size:15px}
+  .soon{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--accent);background:#fff1e6;padding:3px 10px;border-radius:999px}
+  /* objection */
+  .obj{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .obj th,.obj td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+  .obj th{background:var(--bg);font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .obj td:last-child{font-weight:700;color:var(--ok)}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+  .steps.steps-4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:880px){.steps,.steps.steps-4{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.steps,.steps.steps-4{grid-template-columns:1fr}}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .step::before{counter-increment:s;content:"0" counter(s);font-weight:800;color:var(--brand);font-size:22px;display:block;margin-bottom:6px}
+  .step p{margin:0;color:var(--ink2);font-size:14px}
+  .pills{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .pill{background:#fff;border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px}
+  .pill.g{background:#eef9f4;border-color:#c9eedd;color:#0b6b46}
+  .pill.dim{opacity:.55}
+  /* shots */
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:880px){.shots{grid-template-columns:1fr}}
+  .shot{aspect-ratio:16/10;border:2px dashed #c7d0dd;border-radius:var(--radius);display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center;padding:16px;background:#fff}
+  .shot.big{grid-column:1/-1;aspect-ratio:21/9}
+  /* pricing */
+  .price-card{max-width:480px;margin:0 auto;background:#fff;color:var(--ink);border-radius:20px;padding:32px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+  .price-tag{display:flex;align-items:baseline;gap:10px;margin:4px 0}
+  .price-tag .amt{font-size:48px;font-weight:800;letter-spacing:-.03em}
+  .price-card p.price-note{color:var(--ok);font-weight:800;font-size:15px;margin:0 0 18px;letter-spacing:.02em}
+  .checklist{list-style:none;padding:0;margin:0 0 24px}
+  .checklist li{padding:8px 0 8px 30px;position:relative;border-bottom:1px solid var(--line);font-size:15px}
+  .checklist li::before{top:11px}
+  .checklist li:last-child{border-bottom:0}
+  .price-card .btn{width:100%}
+  .price-card .sub{text-align:center;font-size:13px;color:var(--muted);margin-top:12px}
+  .why-price{max-width:640px;margin:0 auto 34px;text-align:center}
+  .why-price p{font-size:17px}
+  /* faq */
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--brand);font-size:20px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:var(--ink2)}
+  .final .box{background:linear-gradient(135deg,var(--brand),#3b82ff);color:#fff;border-radius:24px;padding:48px 24px;text-align:center}
+  .final h2{color:#fff}
+  .final p{color:#dbe6ff;margin:0 0 24px;font-size:17px}
+  footer{padding:28px 0 90px;color:var(--muted);font-size:14px;text-align:center}
+  .mbar{display:none}
+  @media(max-width:760px){
+    .wa-float{display:none}
+    .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+    .mbar a{display:flex;align-items:center;justify-content:center;border-radius:10px;font-weight:800;text-decoration:none;padding:13px 8px;font-size:15px}
+    .mbar .wa{flex:0 0 30%;background:#1faa59;color:#fff}
+    .mbar .buy{flex:1;background:var(--accent);color:#fff}
+    footer{padding-bottom:110px}
+    .hero .cta-row .btn{width:100%}
+  }
+  .calc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .calc-in{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+  @media(max-width:520px){.calc-in{grid-template-columns:1fr}}
+  .calc label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+  .calc input{width:100%;font-size:20px;font-weight:700;padding:10px 12px;border:2px solid var(--line);border-radius:10px;font-family:inherit;color:var(--ink)}
+  .calc input:focus{outline:none;border-color:var(--brand)}
+  .calc-out{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.calc-out{grid-template-columns:1fr}}
+  .calc-out div{background:var(--bg);border-radius:10px;padding:14px}
+  .calc-out small{display:block;color:var(--muted);font-size:13px}
+  .calc-out b{font-size:22px;font-variant-numeric:tabular-nums}
+  .calc-out .hot{background:#fff1e6}
+  .calc-out .hot b{color:var(--accent)}
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:20;background:#1faa59;color:#fff;border-radius:999px;padding:12px 18px;font-weight:700;text-decoration:none;display:flex;gap:8px;align-items:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#" class="logo"><span class="mark">PS</span>Print &amp; Scan Resi Pro</a>
+    <nav class="nav-links">
+      <a href="#fitur">Fitur</a>
+      <a href="#retur">Retur</a>
+      <a href="#cara">Cara kerja</a>
+      <a href="#faq">FAQ</a>
+      <a href="#harga" class="btn btn-primary btn-sm">Beli Rp149rb</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 1. HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Untuk seller Shopee &amp; TikTok Shop</span>
+      <h1>Jangan sampai barang terkirim <em>dua kali</em>, tapi dibayar hanya sekali.</h1>
+      <p class="lead">Cegah cetak resi dobel, kurangi salah packing, pantau paket keluar, dan catat penerimaan retur dalam satu aplikasi sederhana.</p>
+      <ul class="ticks">
+        <li>Tanpa API marketplace</li>
+        <li>Tanpa memberikan akses akun toko</li>
+        <li>Tanpa biaya bulanan</li>
+        <li>Tetap pakai cara kerja yang biasa</li>
+      </ul>
+      <div class="price-inline"><b>Rp149.000</b><span>sekali bayar</span></div>
+      <div class="cta-row">
+        <a href="#harga" class="btn btn-primary">Saya mau amankan gudang saya</a>
+        <a href="#cara" class="btn btn-ghost">Lihat cara kerja</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="shot">[Foto asli: meja packing dengan printer thermal, paket, aplikasi di PC dan HP]</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. MASALAH -->
+<section class="white">
+  <div class="wrap">
+    <div class="sec-head"><h2>Pernah mengalami hal seperti ini?</h2></div>
+    <ul class="pain-list">
+      <li>Resi tidak sengaja tercetak dua kali.</li>
+      <li>Karyawan lupa resi mana yang sudah dicetak.</li>
+      <li>Produk salah dikirim karena tulisan di resi terlalu kecil.</li>
+      <li>Catatan pembeli terlewat saat packing.</li>
+      <li>Paket baru ditemukan setelah kurir pulang.</li>
+      <li>Barang retur tidak pernah kembali, dan tidak ada yang sadar.</li>
+      <li>Jumlah paket sudah dihitung berkali-kali, tapi tetap ada selisih.</li>
+    </ul>
+    <p class="punch">Semakin banyak pesanan, semakin sulit mengawasi setiap paket secara manual. Satu kesalahan kecil yang berulang bisa menggerus keuntungan toko.</p>
+  </div>
+</section>
+
+<!-- 3. 1.000 PAKET -->
+<section>
+  <div class="wrap narrow">
+    <div class="sec-head"><h2>1.000 pesanan. 1.000 paket keluar. <em>Yakin semuanya benar?</em></h2>
+      <p>Bayangkan hari ini toko Anda mendapat 1.000 pesanan.</p></div>
+    <table class="sim">
+      <tr><td>Pesanan seharusnya</td><td>1.000</td></tr>
+      <tr><td>Paket tertinggal di gudang</td><td class="minus">−5</td></tr>
+      <tr><td>Paket dibuat dobel</td><td class="plus">+5</td></tr>
+      <tr><td><b>Paket diserahkan ke kurir</b></td><td>1.000</td></tr>
+    </table>
+    <div class="verdict">
+      <p style="margin:0 0 6px"><b>Jumlahnya cocok.</b> Tapi ada 5 pembeli yang belum menerima kiriman, dan 5 paket tambahan ikut keluar dari gudang.</p>
+      <p style="margin:0"><b>Menghitung jumlah paket saja tidak cukup. Setiap nomor resi perlu diperiksa.</b></p>
+    </div>
+    <p class="small-note" style="text-align:center;margin-top:12px">Ilustrasi kejadian operasional.</p>
+  </div>
+</section>
+
+<!-- 4. EMOSIONAL -->
+<section class="dark">
+  <div class="wrap narrow stack" style="text-align:center">
+    <h2 style="color:#fff">Kalau paket sudah dibawa kurir, apa yang bisa Anda lakukan?</h2>
+    <p>Saat paket dobel sudah keluar dari gudang, Anda hanya bisa berharap paket itu ditemukan dan dikembalikan.</p>
+    <p>Belum tentu kurir langsung scan di tempat.</p>
+    <p>Belum tentu paket tambahan langsung ketahuan.</p>
+    <p>Belum tentu barang Anda kembali.</p>
+    <p class="q">Bukankah lebih baik kesalahannya ketahuan saat paket masih di gudang?</p>
+  </div>
+</section>
+
+<!-- 5. PERKENALAN -->
+<section class="white">
+  <div class="wrap narrow" style="text-align:center">
+    <span class="eyebrow">Dari seller, untuk seller</span>
+    <h2>Kenalkan, Print &amp; Scan Resi Pro</h2>
+    <p style="font-size:18px;color:var(--ink2);margin:0">Aplikasi yang dikembangkan dari pengalaman operasional gudang seller marketplace. Dirancang untuk membantu Anda mengontrol cetak resi, packing, pengiriman, dan penerimaan retur, tanpa harus mengubah seluruh cara kerja gudang.</p>
+  </div>
+</section>
+
+<!-- 6. FITUR -->
+<section id="fitur">
+  <div class="wrap">
+    <div class="sec-head"><h2>Yang dikerjakan aplikasi untuk Anda</h2></div>
+    <div class="grid2">
+      <div class="feat"><div class="n">01</div><h3>Download resi, langsung cetak</h3>
+        <p>Tidak perlu membuka PDF dan mengatur cetak berulang kali. Simpan resi ke folder yang ditentukan, aplikasi memprosesnya otomatis.</p></div>
+      <div class="feat"><div class="n">02</div><h3>Cegah resi tercetak dua kali</h3>
+        <p>Aplikasi memeriksa riwayat cetak dan menahan resi yang pernah diproses. Semua cetakan tercatat.</p></div>
+      <div class="feat"><div class="n">03</div><h3>Bantu tim packing lebih akurat</h3>
+        <p>Informasi penting di resi diperbesar supaya mudah dibaca:</p>
+        <ul><li>Nama produk</li><li>SKU</li><li>Variasi</li><li>Jumlah barang</li><li>Catatan pembeli</li></ul></div>
+      <div class="feat"><div class="n">04</div><h3>Ambil barang lebih mudah dengan picklist</h3>
+        <p>Daftar kebutuhan barang dari resi yang diproses. Mendukung SKU internal gudang dan produk bundling.</p></div>
+      <div class="feat"><div class="n">05</div><h3>HP jadi scanner gudang</h3>
+        <p>Pakai kamera HP Android untuk scan paket setelah packing. Ekspedisi terbaca, dan ada peringatan bila resi yang sama discan lagi.</p></div>
+      <div class="feat"><div class="n">06</div><h3>Ketahui paket yang belum discan</h3>
+        <p>Laporan Cocokkan membandingkan riwayat cetak dengan hasil scan. Temukan selisih sebelum kurir datang.</p></div>
+      <div class="feat"><div class="n">07</div><h3>Catat penerimaan retur</h3>
+        <p>Scan paket retur yang datang dengan HP, lengkap dengan kapan paket itu dulu dikirim. Owner punya riwayat penerimaan fisik yang bisa diperiksa kembali.</p>
+        <span class="soon">Segera: cocokkan otomatis dengan daftar retur dari Seller Centre</span></div>
+      <div class="feat"><div class="n">08</div><h3>Pantau dari mana saja</h3>
+        <p>Data tersinkron ke Google Sheet di Google Drive Anda sendiri. Owner bisa cek laporan dari HP tanpa harus di gudang.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TAMPILAN -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2>Lihat bedanya</h2></div>
+    <div class="shots">
+      <div class="shot big">[Foto asli: resi sebelum vs sesudah diproses]</div>
+      <div class="shot">[Screenshot asli: aplikasi Windows]</div>
+      <div class="shot">[Screenshot asli: scan di HP Android]</div>
+      <div class="shot">[Screenshot asli: laporan di Google Sheet]</div>
+    </div>
+  </div>
+</section>
+
+<!-- RETUR -->
+<section id="retur" class="white">
+  <div class="wrap narrow">
+    <div class="sec-head"><h2>Anda selalu cek penjualan. <em>Kapan terakhir cek barang retur?</em></h2>
+      <p>Anda tahu omzet hari ini dan berapa pesanan masuk. Tapi tahukah Anda berapa barang retur yang seharusnya sudah kembali ke gudang?</p></div>
+    <div class="calc">
+      <p style="margin:0 0 14px;font-weight:700">Hitung untuk toko Anda:</p>
+      <div class="calc-in">
+        <div><label for="c-order">Pesanan per hari</label><input id="c-order" type="number" inputmode="numeric" min="1" value="100"></div>
+        <div><label for="c-modal">Rata-rata modal barang (Rp)</label><input id="c-modal" type="number" inputmode="numeric" min="0" step="1000" value="30000"></div>
+      </div>
+      <div class="calc-out">
+        <div><small>Paket retur per bulan (asumsi 4%)</small><b id="o-retur">-</b></div>
+        <div><small>Nilai barang dalam proses retur per bulan</small><b id="o-nilai">-</b></div>
+        <div class="hot" style="grid-column:1/-1"><small>Potensi kerugian per tahun bila 1% retur hilang tanpa penggantian</small><b id="o-rugi">-</b></div>
+      </div>
+    </div>
+    <p class="small-note" style="text-align:center;margin-top:12px">Simulasi ilustratif dengan asumsi retur 4% dan 1% retur hilang. Kondisi setiap toko berbeda.</p>
+    <p style="text-align:center;font-size:18px;font-weight:700;margin:26px 0 18px">Mulai catat setiap retur yang datang, dan jadikan data gudang sebagai dasar pemeriksaan.</p>
+    <div style="text-align:center"><a href="#harga" class="btn btn-primary">Saya ingin kontrol retur saya</a></div>
+  </div>
+</section>
+
+<!-- KEBERATAN -->
+<section>
+  <div class="wrap narrow">
+    <div class="sec-head"><h2>Tidak perlu mengubah cara kerja toko Anda</h2></div>
+    <table class="obj">
+      <tr><th>Kekhawatiran</th><th>Jawabannya</th></tr>
+      <tr><td>Takut akun marketplace bermasalah</td><td>Tidak memakai koneksi API marketplace</td></tr>
+      <tr><td>Tidak ingin memberikan password toko</td><td>Tidak perlu login akun marketplace</td></tr>
+      <tr><td>Takut biaya langganan</td><td>Sekali bayar, tanpa biaya bulanan</td></tr>
+      <tr><td>Karyawan kurang paham teknologi</td><td>Alur kerja sederhana: cetak, packing, scan</td></tr>
+      <tr><td>Sudah punya sistem kerja sendiri</td><td>Pakai fitur yang Anda butuhkan saja</td></tr>
+      <tr><td>Takut data dikuasai penyedia aplikasi</td><td>Data di komputer Anda dan Google Sheet milik Anda</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- CARA KERJA -->
+<section id="cara" class="white">
+  <div class="wrap">
+    <div class="sec-head"><h2>Semudah kebiasaan Anda sekarang</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Download</h3><p>Download resi dari Seller Centre seperti biasa.</p></div>
+      <div class="step"><h3>Cetak</h3><p>Aplikasi memproses resi, menahan yang dobel, dan mencetak dengan tulisan lebih besar.</p></div>
+      <div class="step"><h3>Packing</h3><p>Tim gudang menyiapkan barang sesuai resi dan picklist.</p></div>
+      <div class="step"><h3>Scan</h3><p>Scan paket yang selesai dikemas dengan HP Android.</p></div>
+      <div class="step"><h3>Periksa</h3><p>Lihat selisih antara resi yang dicetak dan paket yang sudah discan.</p></div>
+    </div>
+    <div class="pills">
+      <span class="pill">Shopee</span><span class="pill">TikTok Shop</span><span class="pill dim">Tokopedia (segera)</span>
+      <span class="pill g">Windows 10/11 64-bit</span><span class="pill g">Android 8 ke atas</span><span class="pill g">Google Drive Anda sendiri</span>
+    </div>
+  </div>
+</section>
+
+<!-- HARGA -->
+<section id="harga" class="dark">
+  <div class="wrap">
+    <div class="why-price">
+      <h2 style="color:#fff">Berapa harga satu kesalahan kirim di toko Anda?</h2>
+      <p>Misalnya modal satu produk Rp50.000. Tiga produk terkirim dobel dan tidak kembali sudah bernilai Rp150.000. Dengan nominal yang sama, Anda punya alat kontrol gudang untuk dipakai setiap hari.</p>
+    </div>
+    <div class="price-card">
+      <div style="font-weight:700;color:var(--ink2)">Print &amp; Scan Resi Pro</div>
+      <div class="price-tag"><span class="amt">Rp149.000</span></div>
+      <p class="price-note">SEKALI BAYAR, TANPA BIAYA BULANAN</p>
+      <ul class="checklist">
+        <li>Aplikasi cetak otomatis Windows</li>
+        <li>Pengaman resi dobel</li>
+        <li>Tampilan resi lebih mudah dibaca</li>
+        <li>Picklist, SKU gudang, dan bundling</li>
+        <li>Aplikasi scanner Android (HP boleh banyak)</li>
+        <li>Pencocokan cetak vs scan</li>
+        <li>Pencatatan penerimaan retur</li>
+        <li>Laporan di Google Sheet milik Anda</li>
+      </ul>
+      <!-- GANTI href dengan link checkout Mayar setelah KYC disetujui -->
+      <a href="https://wa.me/6282112223843?text=Halo%2C%20saya%20mau%20beli%20Print%20%26%20Scan%20Resi%20Pro%20Rp149.000" class="btn btn-primary" target="_blank" rel="noopener">Beli sekarang — Rp149.000</a>
+      <div class="sub">1 komputer pencetak per toko. Pemesanan lewat WhatsApp.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA BELI -->
+<section id="cara-beli">
+  <div class="wrap">
+    <!-- SEMENTARA: alur via WhatsApp. Ganti ke alur checkout Mayar setelah KYC disetujui. -->
+    <div class="sec-head"><h2>Cara membeli</h2><p>Akses dan panduan pemasangan dikirim setelah pembayaran.</p></div>
+    <div class="steps steps-4">
+      <div class="step"><h3>Klik "Beli sekarang"</h3><p>Chat WhatsApp kami terbuka otomatis.</p></div>
+      <div class="step"><h3>Kirim nama &amp; email</h3><p>Dipakai untuk mengirim akses aplikasi.</p></div>
+      <div class="step"><h3>Bayar</h3><p>Instruksi pembayaran dikirim lewat WhatsApp.</p></div>
+      <div class="step"><h3>Terima akses</h3><p>Link unduhan dan panduan pemasangan.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="white">
+  <div class="wrap narrow">
+    <div class="sec-head"><h2>Pertanyaan yang sering ditanyakan</h2></div>
+    <details><summary>Apakah harus menghubungkan akun Shopee atau TikTok Shop?</summary><p>Tidak. Anda cukup download resi dari Seller Centre seperti biasa. Aplikasi tidak memakai API marketplace dan tidak meminta login toko.</p></details>
+    <details><summary>Apakah harus bayar setiap bulan?</summary><p>Tidak. Rp149.000 dibayar sekali, tanpa biaya bulanan. Google Sheet dan Google Drive gratis di akun Google Anda.</p></details>
+    <details><summary>Apakah harus beli scanner tambahan?</summary><p>Tidak. Scan memakai kamera HP Android (Android 8 ke atas). HP boleh lebih dari satu.</p></details>
+    <details><summary>Komputer dan printer apa yang dibutuhkan?</summary><p>Komputer Windows 10/11 64-bit, 1 komputer pencetak per toko. Sudah diuji dengan printer thermal Zebra ZD220 (203 dpi); ukuran label bisa diatur. Printer thermal lain belum kami uji, tanyakan lewat WhatsApp sebelum membeli.</p></details>
+    <details><summary>Apakah harus selalu terhubung internet?</summary><p>Sinkronisasi ke Google Sheet dan ke HP memerlukan koneksi internet.</p></details>
+    <details><summary>Marketplace apa saja yang didukung?</summary><p>Shopee dan TikTok Shop. Tokopedia sedang disiapkan. Resi instant/sameday tanpa nomor resi belum bisa dicocokkan dengan scan.</p></details>
+    <details><summary>Apakah data toko saya aman?</summary><p>Resi diolah di komputer Anda dan data dicatat ke Google Sheet di Google Drive Anda sendiri. Nama, alamat, dan telepon pembeli tidak dikirim ke Sheet. Kami tidak menerima data toko Anda.</p></details>
+    <details><summary>Cocok untuk seller dengan pesanan sedikit?</summary><p>Ya. Pakai fitur sesuai kebutuhan, dan kontrolnya ikut bertambah seiring toko berkembang.</p></details>
+    <details><summary>Apakah aplikasi menjamin tidak ada lagi paket dobel?</summary><p>Aplikasi membantu mendeteksi dan mencegah kesalahan. Hasilnya tetap bergantung pada pemakaian yang benar dan disiplin scan di gudang.</p></details>
+  </div>
+</section>
+
+<!-- PENUTUP -->
+<section class="final">
+  <div class="wrap">
+    <div class="box">
+      <h2>Cetak lebih mudah. Packing lebih terkontrol. Retur lebih terpantau.</h2>
+      <p>Rp149.000 sekali bayar. Tanpa API marketplace. Tanpa biaya bulanan.</p>
+      <a href="#harga" class="btn btn-primary">Beli sekarang</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Print &amp; Scan Resi Pro bukan produk resmi dan tidak berafiliasi dengan Shopee, TikTok Shop, Tokopedia, atau perusahaan ekspedisi.<br>© 2026 Print &amp; Scan Resi Pro · Kontak: <a href="https://wa.me/6282112223843" target="_blank" rel="noopener">WhatsApp 0821-1222-3843</a></div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6282112223843?text=Halo%2C%20saya%20mau%20tanya%20tentang%20Print%20%26%20Scan%20Resi%20Pro" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+  WhatsApp
+</a>
+
+<div class="mbar">
+  <a class="wa" href="https://wa.me/6282112223843?text=Halo%2C%20saya%20mau%20tanya%20tentang%20Print%20%26%20Scan%20Resi%20Pro" target="_blank" rel="noopener">Chat WA</a>
+  <a class="buy" href="#harga">Beli — Rp149.000</a>
+</div>
+<script>
+(function(){
+  var o=document.getElementById('c-order'),m=document.getElementById('c-modal');
+  var rp=function(n){return 'Rp'+Math.round(n).toLocaleString('id-ID')};
+  function calc(){
+    var per=Math.max(0,+o.value||0)*30, modal=Math.max(0,+m.value||0), retur=per*0.04;
+    document.getElementById('o-retur').textContent=Math.round(retur).toLocaleString('id-ID')+' paket';
+    document.getElementById('o-nilai').textContent=rp(retur*modal);
+    document.getElementById('o-rugi').textContent=rp(retur*12*0.01*modal);
+  }
+  o.addEventListener('input',calc); m.addEventListener('input',calc); calc();
+})();
+</script>
+</body>
+</html>
