@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Print &amp; Scan Resi Pro — Jangan sampai barang terkirim dua kali</title>
-<meta name="description" content="Aplikasi Windows + Android untuk seller Shopee, TikTok Shop, dan Tokopedia: cegah cetak resi dobel, resi lebih mudah dibaca, picklist, scan paket dengan HP, cocokkan cetak vs scan, catat retur. Rp149.000 sekali bayar, tanpa API marketplace.">
+<meta name="description" content="Aplikasi Windows + Android untuk seller Shopee, TikTok Shop, dan Tokopedia: bantu cegah cetak resi dobel, resi lebih mudah dibaca, picklist, scan paket dengan HP, cocokkan cetak vs scan, catat retur. Rp149.000 sekali bayar, tanpa API marketplace.">
 <style>
   :root{
     --ink:#0f1b2d; --ink2:#3b4a60; --muted:#6b7a90; --line:#e3e8ef;
@@ -22,9 +22,9 @@
   .logo .mark{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;color:#fff;font-size:13px}
   .nav-links{display:flex;gap:22px;align-items:center;font-size:15px}
   .nav-links a{text-decoration:none;color:var(--ink2)}
-  @media(max-width:760px){.nav-links a:not(.btn){display:none}}
+  @media(max-width:760px){.nav-links{display:none}}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid transparent;transition:.15s;font-size:16px}
-  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary{background:#c94f08;color:#fff}
   .btn-primary:hover{filter:brightness(.95);transform:translateY(-1px)}
   .btn-ghost{border-color:var(--line);background:#fff;color:var(--ink)}
   .btn-sm{padding:8px 16px;font-size:14px}
@@ -128,11 +128,13 @@
   footer{padding:28px 0 90px;color:var(--muted);font-size:14px;text-align:center}
   .mbar{display:none}
   @media(max-width:760px){
-    .wa-float{display:none}
+    a.wa-float{display:none}
     .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
     .mbar a{display:flex;align-items:center;justify-content:center;border-radius:10px;font-weight:800;text-decoration:none;padding:13px 8px;font-size:15px}
     .mbar .wa{flex:0 0 30%;background:#1faa59;color:#fff}
-    .mbar .buy{flex:1;background:var(--accent);color:#fff}
+    .mbar .buy{flex:1;background:#c94f08;color:#fff}
+    .mbar{transition:transform .25s}
+    .mbar.off{transform:translateY(120%)}
     footer{padding-bottom:110px}
     .hero .cta-row .btn{width:100%}
   }
@@ -173,7 +175,7 @@
     <div>
       <span class="eyebrow">Untuk seller Shopee, TikTok Shop &amp; Tokopedia</span>
       <h1>Jangan sampai barang terkirim <em>dua kali</em>, tapi dibayar hanya sekali.</h1>
-      <p class="lead">Cegah cetak resi dobel, kurangi salah packing, pantau paket keluar, dan catat penerimaan retur dalam satu aplikasi sederhana.</p>
+      <p class="lead">Cetak resi otomatis dengan tulisan lebih besar, bantu cegah cetak resi dobel, dan periksa paket menggunakan HP sebelum diserahkan ke kurir.</p>
       <ul class="ticks">
         <li>Tanpa API marketplace</li>
         <li>Tanpa memberikan akses akun toko</li>
@@ -256,8 +258,8 @@
     <div class="grid2">
       <div class="feat"><div class="n">01</div><h3>Download resi, langsung cetak</h3>
         <p>Tidak perlu membuka PDF dan mengatur cetak berulang kali. Simpan resi ke folder yang ditentukan, aplikasi memprosesnya otomatis.</p></div>
-      <div class="feat"><div class="n">02</div><h3>Cegah resi tercetak dua kali</h3>
-        <p>Aplikasi memeriksa riwayat cetak dan menahan resi yang pernah diproses. Semua cetakan tercatat.</p></div>
+      <div class="feat"><div class="n">02</div><h3>Bantu cegah cetak resi dobel</h3>
+        <p>Aplikasi memeriksa riwayat cetak dan menahan resi yang pernah diproses. Riwayat pencetakan tersimpan untuk membantu pemeriksaan.</p></div>
       <div class="feat"><div class="n">03</div><h3>Bantu tim packing lebih akurat</h3>
         <p>Informasi penting di resi diperbesar supaya mudah dibaca:</p>
         <ul><li>Nama produk</li><li>SKU</li><li>Variasi</li><li>Jumlah barang</li><li>Catatan pembeli</li></ul></div>
@@ -265,8 +267,8 @@
         <p>Daftar kebutuhan barang dari resi yang diproses. Mendukung SKU internal gudang dan produk bundling.</p></div>
       <div class="feat"><div class="n">05</div><h3>HP jadi scanner gudang</h3>
         <p>Pakai kamera HP Android untuk scan paket setelah packing. Ekspedisi terbaca, dan ada peringatan bila resi yang sama discan lagi.</p></div>
-      <div class="feat"><div class="n">06</div><h3>Ketahui paket yang belum discan</h3>
-        <p>Laporan Cocokkan membandingkan riwayat cetak dengan hasil scan. Temukan selisih sebelum kurir datang.</p></div>
+      <div class="feat"><div class="n">06</div><h3>Pantau paket yang sudah dipindai</h3>
+        <p>Laporan Cocokkan membandingkan riwayat cetak dengan hasil scan setelah packing, sehingga resi yang belum discan terlihat sebelum kurir datang.</p></div>
       <div class="feat"><div class="n">07</div><h3>Catat penerimaan retur</h3>
         <p>Scan paket retur yang datang dengan HP, lengkap dengan kapan paket itu dulu dikirim. Owner punya riwayat penerimaan fisik yang bisa diperiksa kembali.</p>
         <span class="soon">Segera: cocokkan otomatis dengan daftar retur dari Seller Centre</span></div>
@@ -295,18 +297,23 @@
     <div class="sec-head"><h2>Anda selalu cek penjualan. <em>Kapan terakhir cek barang retur?</em></h2>
       <p>Anda tahu omzet hari ini dan berapa pesanan masuk. Tapi tahukah Anda berapa barang retur yang seharusnya sudah kembali ke gudang?</p></div>
     <div class="calc">
-      <p style="margin:0 0 14px;font-weight:700">Hitung untuk toko Anda:</p>
+      <p style="margin:0 0 14px;font-weight:700">Hitung risiko untuk toko Anda (ubah angkanya sesuai toko Anda):</p>
       <div class="calc-in">
+        <div><label for="c-modal">Rata-rata modal barang (Rp)</label><input id="c-modal" type="number" inputmode="numeric" min="0" step="1000" value="50000"></div>
+        <div><label for="c-dobel">Paket dobel tidak kembali per bulan</label><input id="c-dobel" type="number" inputmode="numeric" min="0" value="3"></div>
         <div><label for="c-order">Pesanan per hari</label><input id="c-order" type="number" inputmode="numeric" min="1" value="100"></div>
-        <div><label for="c-modal">Rata-rata modal barang (Rp)</label><input id="c-modal" type="number" inputmode="numeric" min="0" step="1000" value="30000"></div>
+        <div><label for="c-pretur">Persentase retur (%)</label><input id="c-pretur" type="number" inputmode="decimal" min="0" step="0.5" value="4"></div>
+        <div><label for="c-philang">Retur hilang tanpa penggantian (%)</label><input id="c-philang" type="number" inputmode="decimal" min="0" step="0.5" value="1"></div>
       </div>
       <div class="calc-out">
-        <div><small>Paket retur per bulan (asumsi 4%)</small><b id="o-retur">-</b></div>
+        <div class="hot" style="grid-column:1/-1"><small>Risiko paket dobel per tahun (bila seluruhnya hilang tanpa penggantian)</small><b id="o-dobel">-</b></div>
+        <div><small>Paket retur per bulan</small><b id="o-retur">-</b></div>
         <div><small>Nilai barang dalam proses retur per bulan</small><b id="o-nilai">-</b></div>
-        <div class="hot" style="grid-column:1/-1"><small>Potensi kerugian per tahun bila 1% retur hilang tanpa penggantian</small><b id="o-rugi">-</b></div>
+        <div class="hot" style="grid-column:1/-1"><small>Risiko retur hilang per tahun</small><b id="o-rugi">-</b></div>
       </div>
     </div>
-    <p class="small-note" style="text-align:center;margin-top:12px">Simulasi ilustratif dengan asumsi retur 4% dan 1% retur hilang. Kondisi setiap toko berbeda.</p>
+    <p class="small-note" style="text-align:center;margin-top:12px">Simulasi risiko, bukan janji penghematan. Kondisi setiap toko berbeda.</p>
+    <div class="verdict" style="margin-top:18px"><p style="margin:0 0 6px"><b>Yang sudah tersedia:</b> scan paket retur yang datang dengan HP untuk mencatat penerimaan fisik. Riwayat pengirimannya ditampilkan bila resi itu ditemukan di catatan cetak.</p><p style="margin:0"><b>Belum tersedia:</b> impor dan pencocokan otomatis dengan daftar retur dari Seller Centre.</p></div>
     <p style="text-align:center;font-size:18px;font-weight:700;margin:26px 0 18px">Mulai catat setiap retur yang datang, dan jadikan data gudang sebagai dasar pemeriksaan.</p>
     <div style="text-align:center"><a href="#harga" class="btn btn-primary">Saya ingin kontrol retur saya</a></div>
   </div>
@@ -359,17 +366,17 @@
       <p class="price-note">SEKALI BAYAR, TANPA BIAYA BULANAN</p>
       <ul class="checklist">
         <li>Aplikasi cetak otomatis Windows</li>
-        <li>Pengaman resi dobel</li>
+        <li>Bantu cegah cetak resi dobel</li>
         <li>Tampilan resi lebih mudah dibaca</li>
         <li>Picklist, SKU gudang, dan bundling</li>
         <li>Aplikasi scanner Android (HP boleh banyak)</li>
-        <li>Pencocokan cetak vs scan</li>
-        <li>Pencatatan penerimaan retur</li>
+        <li>Laporan Cocokkan: dicetak vs dipindai</li>
+        <li>Pencatatan penerimaan fisik retur</li>
         <li>Laporan di Google Sheet milik Anda</li>
       </ul>
       <!-- GANTI href dengan link checkout Mayar setelah KYC disetujui -->
-      <a href="https://wa.me/6282112223843?text=Halo%2C%20saya%20mau%20beli%20Print%20%26%20Scan%20Resi%20Pro%20Rp149.000" class="btn btn-primary" target="_blank" rel="noopener">Beli sekarang — Rp149.000</a>
-      <div class="sub">1 komputer pencetak per toko. Pemesanan lewat WhatsApp.</div>
+      <a href="https://wa.me/6282112223843?text=Halo%2C%20saya%20mau%20beli%20Print%20%26%20Scan%20Resi%20Pro%20Rp149.000" class="btn btn-primary" target="_blank" rel="noopener">Pesan via WhatsApp — Rp149.000</a>
+      <div class="sub">1 komputer pencetak per toko · Windows 10/11 64-bit · HP Android 8+ · Diuji dengan printer Zebra ZD220 (203 dpi) · Butuh akun Google dan internet untuk sinkronisasi</div>
     </div>
   </div>
 </section>
@@ -380,7 +387,7 @@
     <!-- SEMENTARA: alur via WhatsApp. Ganti ke alur checkout Mayar setelah KYC disetujui. -->
     <div class="sec-head"><h2>Cara membeli</h2><p>Akses dan panduan pemasangan dikirim setelah pembayaran.</p></div>
     <div class="steps steps-4">
-      <div class="step"><h3>Klik "Beli sekarang"</h3><p>Chat WhatsApp kami terbuka otomatis.</p></div>
+      <div class="step"><h3>Klik "Pesan via WhatsApp"</h3><p>Chat WhatsApp kami terbuka otomatis.</p></div>
       <div class="step"><h3>Kirim nama &amp; email</h3><p>Dipakai untuk mengirim akses aplikasi.</p></div>
       <div class="step"><h3>Bayar</h3><p>Instruksi pembayaran dikirim lewat WhatsApp.</p></div>
       <div class="step"><h3>Terima akses</h3><p>Link unduhan dan panduan pemasangan.</p></div>
@@ -396,7 +403,7 @@
     <details><summary>Apakah harus bayar setiap bulan?</summary><p>Tidak. Rp149.000 dibayar sekali, tanpa biaya bulanan. Google Sheet dan Google Drive gratis di akun Google Anda.</p></details>
     <details><summary>Apakah harus beli scanner tambahan?</summary><p>Tidak. Scan memakai kamera HP Android (Android 8 ke atas). HP boleh lebih dari satu.</p></details>
     <details><summary>Komputer dan printer apa yang dibutuhkan?</summary><p>Komputer Windows 10/11 64-bit, 1 komputer pencetak per toko. Sudah diuji dengan printer thermal Zebra ZD220 (203 dpi); ukuran label bisa diatur. Printer thermal lain belum kami uji, tanyakan lewat WhatsApp sebelum membeli.</p></details>
-    <details><summary>Apakah harus selalu terhubung internet?</summary><p>Sinkronisasi ke Google Sheet dan ke HP memerlukan koneksi internet.</p></details>
+    <details><summary>Apakah butuh akun Google dan internet?</summary><p>Ya. Aplikasi masuk dengan akun Google Anda untuk membuat Google Sheet di Drive Anda sendiri. Sinkronisasi ke Google Sheet dan ke HP memerlukan koneksi internet.</p></details>
     <details><summary>Marketplace apa saja yang didukung?</summary><p>Shopee, TikTok Shop, dan Tokopedia (resi Tokopedia diunduh dari Seller Center TikTok Shop, formatnya sama). Resi instant/sameday tanpa nomor resi belum bisa dicocokkan dengan scan.</p></details>
     <details><summary>Apakah data toko saya aman?</summary><p>Resi diolah di komputer Anda dan data dicatat ke Google Sheet di Google Drive Anda sendiri. Nama, alamat, dan telepon pembeli tidak dikirim ke Sheet. Kami tidak menerima data toko Anda.</p></details>
     <details><summary>Cocok untuk seller dengan pesanan sedikit?</summary><p>Ya. Pakai fitur sesuai kebutuhan, dan kontrolnya ikut bertambah seiring toko berkembang.</p></details>
@@ -410,7 +417,7 @@
     <div class="box">
       <h2>Cetak lebih mudah. Packing lebih terkontrol. Retur lebih terpantau.</h2>
       <p>Rp149.000 sekali bayar. Tanpa API marketplace. Tanpa biaya bulanan.</p>
-      <a href="#harga" class="btn btn-primary">Beli sekarang</a>
+      <a href="#harga" class="btn btn-primary">Lihat harga dan cara pesan</a>
     </div>
   </div>
 </section>
@@ -426,19 +433,25 @@
 
 <div class="mbar">
   <a class="wa" href="https://wa.me/6282112223843?text=Halo%2C%20saya%20mau%20tanya%20tentang%20Print%20%26%20Scan%20Resi%20Pro" target="_blank" rel="noopener">Chat WA</a>
-  <a class="buy" href="#harga">Beli — Rp149.000</a>
+  <a class="buy" href="#harga">Pesan — Rp149.000</a>
 </div>
 <script>
 (function(){
-  var o=document.getElementById('c-order'),m=document.getElementById('c-modal');
+  var $=function(id){return document.getElementById(id)};
+  var v=function(id){return Math.max(0,parseFloat($(id).value)||0)};
   var rp=function(n){return 'Rp'+Math.round(n).toLocaleString('id-ID')};
   function calc(){
-    var per=Math.max(0,+o.value||0)*30, modal=Math.max(0,+m.value||0), retur=per*0.04;
-    document.getElementById('o-retur').textContent=Math.round(retur).toLocaleString('id-ID')+' paket';
-    document.getElementById('o-nilai').textContent=rp(retur*modal);
-    document.getElementById('o-rugi').textContent=rp(retur*12*0.01*modal);
+    var modal=v('c-modal'), retur=v('c-order')*30*v('c-pretur')/100;
+    $('o-dobel').textContent=rp(v('c-dobel')*modal*12);
+    $('o-retur').textContent=Math.round(retur).toLocaleString('id-ID')+' paket';
+    $('o-nilai').textContent=rp(retur*modal);
+    $('o-rugi').textContent=rp(retur*12*v('c-philang')/100*modal);
   }
-  o.addEventListener('input',calc); m.addEventListener('input',calc); calc();
+  ['c-modal','c-dobel','c-order','c-pretur','c-philang'].forEach(function(id){$(id).addEventListener('input',calc)}); calc();
+  var bar=document.querySelector('.mbar'), hero=document.querySelector('.hero');
+  if(bar&&hero&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(e){bar.classList.toggle('off',e[0].isIntersecting)}).observe(hero);
+  }
 })();
 </script>
 </body>
