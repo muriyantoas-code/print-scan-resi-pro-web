@@ -1,6 +1,6 @@
 # BACA DULU — Website Print & Scan Resi Pro
 
-Landing page untuk menjual aplikasi **Print & Scan Resi Pro** (Rp149.000 sekali bayar) ke seller Shopee dan TikTok Shop.
+Landing page untuk menjual aplikasi **Print & Scan Resi Pro** (Rp149.000 sekali bayar) ke seller Shopee, TikTok Shop, dan Tokopedia.
 Pemilik: Muri. File ini ditujukan untuk manusia **dan agen AI** yang diminta mereview atau mengubah website.
 
 ## Link
@@ -27,7 +27,7 @@ Hosting: Cloudflare Pages, project `printscanresi`. Folder yang dipublikasikan: 
 ## Fakta produk (sudah dikonfirmasi sesi pembuat aplikasi, Des 2026)
 
 - Komputer **Windows 10/11 64-bit** untuk mencetak, **1 komputer pencetak per toko**. HP **Android 8+** untuk scan, boleh banyak.
-- Marketplace: **Shopee dan TikTok Shop**. Tokopedia **belum** (tulis "segera").
+- Marketplace: **Shopee, TikTok Shop, dan Tokopedia**. Tokopedia dinyatakan didukung oleh pemilik (14 Des 2026) karena resinya diunduh dari Seller Center TikTok Shop dengan format yang sama.
 - Cetak otomatis dari folder unduhan (tanpa buka PDF manual), tahan resi yang sudah pernah dicetak, semua cetakan tercatat.
 - Resi dicetak ulang dengan info diperbesar: nama produk, SKU, variasi, jumlah, catatan pembeli.
 - Picklist, padanan SKU gudang, bundling.
